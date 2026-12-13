@@ -48,7 +48,14 @@ public partial class MainWindow : Window
         hide.Tick += (_, _) => { Controls.Visibility = Visibility.Collapsed; hide.Stop(); };
         Controls.MouseMove += (_, _) => { hide.Stop(); hide.Start(); };
 
-        Lyric.Text = "♪";   // có chữ thì mới có chỗ để bấm
+        ShowVinyl(true);
+    }
+
+    // ---------- Đĩa / lời ----------
+    void ShowVinyl(bool on)
+    {
+        Vinyl.Visibility = on ? Visibility.Visible : Visibility.Collapsed;
+        Lyric.Visibility = on ? Visibility.Collapsed : Visibility.Visible;
     }
 
     // ---------- LRC ----------
@@ -67,18 +74,49 @@ public partial class MainWindow : Window
         return list;
     }
 
+    static string CleanTitle(string s) =>
+        Regex.Replace(s, @"\(.*?\)|\[.*?\]", "").Split(" - ")[0].Trim();
+
     async Task<List<LyricLine>> FetchLyrics(Track t)
     {
-        var url = $"https://lrclib.net/api/get?track_name={Uri.EscapeDataString(t.Title)}" +
-                  $"&artist_name={Uri.EscapeDataString(t.Artist)}&duration={t.Seconds}";
+        // 1. File .lrc cùng tên cạnh file nhạc
+        if (!t.IsUrl)
+        {
+            var lrcPath = Path.ChangeExtension(t.Source, ".lrc");
+            if (File.Exists(lrcPath)) return ParseLrc(await File.ReadAllTextAsync(lrcPath));
+        }
+
         try
         {
-            var json = await http.GetStringAsync(url);
-            using var doc = JsonDocument.Parse(json);
-            var s = doc.RootElement.GetProperty("syncedLyrics").GetString();
-            return s == null ? new() : ParseLrc(s);
+            // 2. Khớp chính xác
+            var exact = $"https://lrclib.net/api/get?track_name={Uri.EscapeDataString(t.Title)}" +
+                        $"&artist_name={Uri.EscapeDataString(t.Artist)}&duration={t.Seconds}";
+            var r = await http.GetAsync(exact);
+            if (r.IsSuccessStatusCode)
+            {
+                using var d = JsonDocument.Parse(await r.Content.ReadAsStringAsync());
+                if (d.RootElement.TryGetProperty("syncedLyrics", out var sl) && sl.ValueKind == JsonValueKind.String)
+                    return ParseLrc(sl.GetString()!);
+            }
+
+            // 3. Tìm mờ, thử vài kiểu từ khóa
+            foreach (var query in new[] { t.Title, CleanTitle(t.Title) + " " + t.Artist, CleanTitle(t.Title) })
+            {
+                var json = await http.GetStringAsync($"https://lrclib.net/api/search?q={Uri.EscapeDataString(query)}");
+                using var doc = JsonDocument.Parse(json);
+                string? best = null;
+                double bestDiff = double.MaxValue;
+                foreach (var it in doc.RootElement.EnumerateArray())
+                {
+                    if (!it.TryGetProperty("syncedLyrics", out var s) || s.ValueKind != JsonValueKind.String) continue;
+                    double diff = Math.Abs(it.GetProperty("duration").GetDouble() - t.Seconds);
+                    if (diff < bestDiff) { bestDiff = diff; best = s.GetString(); }
+                }
+                if (best != null && bestDiff <= 8) return ParseLrc(best);
+            }
         }
-        catch { return new(); }
+        catch { }
+        return new();
     }
 
     // ---------- Phát nhạc ----------
@@ -90,6 +128,8 @@ public partial class MainWindow : Window
         mp.Play(media);
         mp.SetRate(CurrentRate());
         PlayBtn.Content = "⏸";
+        Lyric.Text = "♪";
+        ShowVinyl(false);
         lines = new();
         lines = await FetchLyrics(t);
     }
@@ -98,6 +138,7 @@ public partial class MainWindow : Window
     {
         if (LoopBtn.IsChecked == true) _ = PlayIndex(cur);
         else if (cur + 1 < tracks.Count) _ = PlayIndex(cur + 1);
+        else ShowVinyl(true);
     }
 
     float CurrentRate() =>
@@ -159,7 +200,7 @@ public partial class MainWindow : Window
         if (lines.Count == 0 || !mp.IsPlaying) return;
         var pos = TimeSpan.FromMilliseconds(mp.Time);
         int idx = lines.FindLastIndex(l => l.Start <= pos);
-        if (idx < 0) { Lyric.Text = ""; return; }
+        if (idx < 0) { Lyric.Text = "♪"; return; }
 
         var end = idx + 1 < lines.Count ? lines[idx + 1].Start : lines[idx].Start + TimeSpan.FromSeconds(4);
         var words = lines[idx].Text.Split(' ', StringSplitOptions.RemoveEmptyEntries);

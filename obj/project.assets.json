@@ -1684,11 +1684,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\dev\\MusicWidget\\MusicWidget.csproj",
+      "projectUniqueName": "C:\\musiddd\\MusicWidget\\MusicWidget.csproj",
       "projectName": "MusicWidget",
-      "projectPath": "C:\\dev\\MusicWidget\\MusicWidget.csproj",
+      "projectPath": "C:\\musiddd\\MusicWidget\\MusicWidget.csproj",
       "packagesPath": "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\",
-      "outputPath": "C:\\dev\\MusicWidget\\obj\\",
+      "outputPath": "C:\\musiddd\\MusicWidget\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\Nguyễn Thanh Huyền\\AppData\\Roaming\\NuGet\\NuGet.Config"

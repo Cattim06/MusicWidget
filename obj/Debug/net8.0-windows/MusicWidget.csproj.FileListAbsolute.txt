@@ -1,6 +1,0 @@
-C:\dev\MusicWidget\obj\Debug\net8.0-windows\MusicWidget.csproj.AssemblyReference.cache
-C:\dev\MusicWidget\obj\Debug\net8.0-windows\MainWindow.g.cs
-C:\dev\MusicWidget\obj\Debug\net8.0-windows\App.g.cs
-C:\dev\MusicWidget\obj\Debug\net8.0-windows\MusicWidget_Content.g.cs
-C:\dev\MusicWidget\obj\Debug\net8.0-windows\MusicWidget_MarkupCompile.cache
-C:\dev\MusicWidget\obj\Debug\net8.0-windows\MusicWidget_MarkupCompile.lref

@@ -1,16 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "/CywRyok8Jk=",
+  "dgSpecHash": "wxWDuhhjNXI=",
   "success": true,
   "projectFilePath": "C:\\musiddd\\MusicWidget\\MusicWidget.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\libvlcsharp\\3.10.2\\libvlcsharp.3.10.2.nupkg.sha512",
     "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\taglibsharp\\2.3.0\\taglibsharp.2.3.0.nupkg.sha512",
-    "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\videolan.libvlc.windows\\3.0.24\\videolan.libvlc.windows.3.0.24.nupkg.sha512",
-    "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\microsoft.netcore.app.ref\\8.0.34\\microsoft.netcore.app.ref.8.0.34.nupkg.sha512",
-    "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\microsoft.windowsdesktop.app.ref\\8.0.34\\microsoft.windowsdesktop.app.ref.8.0.34.nupkg.sha512",
-    "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\microsoft.aspnetcore.app.ref\\8.0.34\\microsoft.aspnetcore.app.ref.8.0.34.nupkg.sha512",
-    "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\microsoft.netcore.app.host.win-x64\\8.0.34\\microsoft.netcore.app.host.win-x64.8.0.34.nupkg.sha512"
+    "C:\\Users\\Nguyễn Thanh Huyền\\.nuget\\packages\\videolan.libvlc.windows\\3.0.24\\videolan.libvlc.windows.3.0.24.nupkg.sha512"
   ],
   "logs": []
 }

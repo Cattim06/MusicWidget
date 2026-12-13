@@ -1,0 +1,39 @@
+
+name: Build MusicWidget
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore
+        run: dotnet restore MusicWidget.csproj
+
+      - name: Publish
+        run: >
+          dotnet publish MusicWidget.csproj
+          -c Release
+          -r win-x64
+          --self-contained true
+          -p:PublishSingleFile=false
+          -o ./publish
+
+      - name: Upload Widget
+        uses: actions/upload-artifact@v4
+        with:
+          name: MusicWidget-Windows
+          path: ./publish/
+          if-no-files-found: error

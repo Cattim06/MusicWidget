@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MusicWidget")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5f33434d37082d24d65392b67c145d6b8715e7bd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e258726f5bd4076c2d025916b810a48524b11b92")]
 [assembly: System.Reflection.AssemblyProductAttribute("MusicWidget")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MusicWidget")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
